@@ -1,0 +1,97 @@
+{% extends "studies/base.html" %}
+{% block content %}
+
+<style>
+    .table-container {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+
+    table {
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    table thead th {
+        background: #0d6efd !important;
+        color: white;
+        text-align: center;
+    }
+
+    table tbody tr:hover {
+        background: #f2f7ff;
+    }
+
+    td, th {
+        vertical-align: middle !important;
+        text-align: center;
+    }
+
+    /* Buttons */
+    .btn-info {
+        background: #0dcaf0;
+        border: none;
+    }
+    .btn-info:hover {
+        background: #0bb2d4;
+    }
+
+    .btn-warning {
+        background: #ffc107;
+        border: none;
+        color: black;
+    }
+    .btn-warning:hover {
+        background: #e0a800;
+    }
+
+    .btn-danger {
+        background: #dc3545;
+        border: none;
+    }
+    .btn-danger:hover {
+        background: #c82333;
+    }
+
+    .add-btn {
+        font-weight: 600;
+    }
+</style>
+
+<a class="btn btn-primary mb-3 add-btn" href="{% url 'study_add' %}">+ Add Study</a>
+
+<div class="table-container">
+    <table class="table table-bordered table-hover">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Phase</th>
+            <th>Sponsor</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        {% for study in studies %}
+        <tr>
+            <td>{{ study.study_name }}</td>
+            <td>{{ study.study_phase }}</td>
+            <td>{{ study.sponsor.name }}</td>
+
+            <td>
+                <a class="btn btn-sm btn-info" href="{% url 'study_view' study.id %}">View</a>
+                <a class="btn btn-sm btn-warning" href="{% url 'study_edit' study.id %}">Edit</a>
+                <a class="btn btn-sm btn-danger" href="{% url 'study_delete' study.id %}">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">No studies found.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

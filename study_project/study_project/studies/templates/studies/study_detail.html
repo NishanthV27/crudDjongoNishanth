@@ -1,0 +1,59 @@
+{% extends "studies/base.html" %}
+{% block content %}
+
+<style>
+    .detail-card {
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        width: 70%;
+        margin: auto;
+        margin-top: 20px;
+    }
+
+    .detail-title {
+        text-align: center;
+        font-weight: 700;
+        margin-bottom: 20px;
+        color: #0d6efd;
+    }
+
+    .detail-row {
+        padding: 10px 0;
+        font-size: 16px;
+    }
+
+    .detail-row strong {
+        width: 150px;
+        display: inline-block;
+        color: #333;
+    }
+
+    .btn-back {
+        margin-top: 20px;
+        display: block;
+        width: 120px;
+        text-align: center;
+    }
+</style>
+
+<div class="detail-card">
+    <h3 class="detail-title">{{ object.study_name }}</h3>
+
+    <div class="detail-row">
+        <strong>Phase:</strong> {{ object.study_phase }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Description:</strong> {{ object.study_description }}
+    </div>
+
+    <div class="detail-row">
+        <strong>Sponsor:</strong> {{ object.sponsor.name }}
+    </div>
+
+    <a class="btn btn-secondary btn-back" href="{% url 'study_list' %}">Back</a>
+</div>
+
+{% endblock %}
